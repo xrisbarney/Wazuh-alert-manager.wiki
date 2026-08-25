@@ -1,10 +1,20 @@
 # Installation
 
+## Download
+
+Get the plugin `.zip` from the **[Releases page](https://github.com/xrisbarney/Wazuh-alert-manager/releases)** — pick the asset matching your Wazuh version:
+
+| Wazuh | OpenSearch Dashboards | Asset |
+|-------|-----------------------|-------|
+| 4.12  | 2.19.1 | `wazuhAlertManager-1.5.0-wazuh4.12.zip` |
+| 4.13  | 2.19.2 | `wazuhAlertManager-1.5.0-wazuh4.13.zip` |
+| 4.14  | 2.19.5 | `wazuhAlertManager-1.5.0-wazuh4.14.zip` |
+
 ## Prerequisites
 
 - A running **Wazuh 4.12, 4.13, or 4.14** stack (indexer + dashboard).
 - Administrative (root) access to the host running **wazuh-dashboard**.
-- The plugin `.zip` matching your version (see the table on [[Home]]).
+- The plugin `.zip` for your version, downloaded from the [Releases page](https://github.com/xrisbarney/Wazuh-alert-manager/releases).
 
 ## Install
 
