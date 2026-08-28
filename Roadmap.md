@@ -31,21 +31,24 @@ search + ISM age-delete:
    ISM policy that deletes whole old daily indices after `retentionDays`
    (configurable; **generous default**, e.g. 180–365 days). ISM is well-suited to
    small, per-day indices — unlike the current single index.
-5. **Make cases self-contained (critical).** Because cases outlive the status
-   indices, store a **snapshot** of each linked alert's essentials
-   (`_id`, `@timestamp`, `rule.id`/`description`, `agent.name`, `rule.level`) inside
-   the case document, not only the alert `_id`. A case then survives intact even
-   after its source alerts age out — so age-based deletion can never orphan an
-   investigation.
+5. **Aged-out alerts are accepted as gone (design decision).** When an alert ages
+   out of the status indices it is removed — full stop — including alerts linked to
+   a case. A case keeps its own metadata, comments, history, and the alert-id
+   references, but the *details* of an aged-out linked alert are no longer
+   displayable. We deliberately do **not** snapshot alert data into cases;
+   retention is by age and applies uniformly. (The raw event may still exist in
+   Wazuh's own `wazuh-alerts-4.x-*` within Wazuh's retention, but the plugin does
+   not re-fetch it.)
 6. **Migration.** Reindex/cut over the existing single `wazuh-alert-status` into the
    dated scheme (or dual-read during a transition window).
 
-### Why age-based deletion is safe here (with the above)
+### Retention behaviour (accepted trade-off)
 
-Age-deleting a whole old day-index would normally risk removing a still-**open** or
-**case-linked** alert. Two things prevent harm: a **generous retention window**
-(active work rarely lives past it) and **self-contained cases** (step 5), which
-decouple case durability from alert retention.
+Age-deleting a whole old day-index removes every alert in it — including any
+still-**open** or **case-linked** alert. This is accepted: with a **generous
+retention window** active work rarely lives past it, and an aged-out alert is
+simply gone (a case retains its own record but not the aged-out alert's details).
+Set `retentionDays` to your investigation horizon accordingly.
 
 ### Trade-offs
 
@@ -70,6 +73,5 @@ decouple case durability from alert retention.
 - [ ] Switch reads to the `wazuh-alert-status-4.x-*` wildcard.
 - [ ] Route per-alert updates to the concrete dated index.
 - [ ] Provision an index template + ISM policy on `wazuh-alert-status-4.x-*`.
-- [ ] Snapshot linked-alert essentials into case documents (self-contained cases).
 - [ ] Migration/cutover from the legacy single `wazuh-alert-status`.
 - [ ] Confirm cases/comments/rules/meta are explicitly **excluded** from age-delete.

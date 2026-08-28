@@ -174,8 +174,9 @@ age/rollover-based delete would remove **open / in-progress** alerts and
 **orphan cases** whose linked alerts were deleted. If you need hard retention,
 prune only **closed and unlinked** alerts older than *N* days (e.g. a scheduled
 `delete_by_query` that excludes open/in-progress and case-linked alerts) — never
-a whole-index or age-only policy. Built-in lifecycle-aware retention is planned;
-until then, bound growth with `minRuleLevel`.
+a whole-index or age-only policy against **this** single non-rolling index.
+Built-in **age-based** retention via date-partitioned status indices is planned
+(see [[Roadmap]]); until then, bound growth with `minRuleLevel`.
 
 ## Uninstall
 
