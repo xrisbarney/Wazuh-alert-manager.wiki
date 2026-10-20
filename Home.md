@@ -2,7 +2,7 @@
 
 **Wazuh Alert Manager** is an (unofficial) OpenSearch Dashboards plugin that turns Wazuh alerts into a working SOC workbench: triage alerts with a real lifecycle, group them into investigative cases, automate the routine handling, and report on what your team is doing.
 
-This wiki documents **version 2.0.2** only.
+This wiki documents **version 2.0.3** only.
 
 > ⚠️ **Unofficial** — this plugin is not produced or endorsed by Wazuh Inc. It reads Wazuh's alerts and stores its own workflow state in separate indices; it never modifies `wazuh-alerts-*`.
 
@@ -20,13 +20,16 @@ This wiki documents **version 2.0.2** only.
 
 ## Supported versions
 
-| Wazuh | OpenSearch Dashboards | Plugin build |
-|-------|-----------------------|--------------|
-| 4.12  | 2.19.1                | `wazuhAlertManager-2.19.1.zip` |
-| 4.13  | 2.19.2                | `wazuhAlertManager-2.19.2.zip` |
-| 4.14  | 2.19.5                | `wazuhAlertManager-2.19.5.zip` |
+| Wazuh release(s) | OpenSearch Dashboards | Plugin build |
+|------------------|-----------------------|--------------|
+| 4.12.0 | 2.19.1 | `wazuhAlertManager-2.19.1.zip` |
+| 4.13.0–4.13.1 | 2.19.2 | `wazuhAlertManager-2.19.2.zip` |
+| 4.14.0–4.14.1 | 2.19.3 | `wazuhAlertManager-2.19.3.zip` |
+| 4.14.2–4.14.4 | 2.19.4 | `wazuhAlertManager-2.19.4.zip` |
+| 4.14.5–4.14.7 | 2.19.5 | `wazuhAlertManager-2.19.5.zip` |
+| 4.14.8–4.14.9 | 2.19.6 | `wazuhAlertManager-2.19.6.zip` |
 
-Download the zip for your version from the **[Releases page](https://github.com/xrisbarney/Wazuh-alert-manager/releases)**. The server code is identical across builds; only the target-version stamp differs.
+Download the zip matching the exact dashboard version from the **[Releases page](https://github.com/xrisbarney/Wazuh-alert-manager/releases)**. The server code is identical across builds, but each ZIP is compiled and stamped for one exact OSD version.
 
 ## Where to next
 
@@ -38,4 +41,4 @@ Download the zip for your version from the **[Releases page](https://github.com/
 - **[[Security Model]]** — identity, data egress, and what leaves the network.
 - **[[Troubleshooting]]** — common issues (including the indexer startup timeout).
 - **[[Architecture]]** — how the sync job and indices work.
-- **[[Release Notes 2.0.2|Release-Notes-2.0]]** — shipped features, compatibility, and validation evidence.
+- **[[Release Notes 2.0.3|Release-Notes-2.0]]** — shipped features, compatibility, and validation evidence.

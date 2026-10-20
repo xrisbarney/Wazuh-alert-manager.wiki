@@ -1,8 +1,8 @@
 # Architecture
 
-## Version 2.0.2 overview
+## Version 2.0.3 overview
 
-Wazuh Alert Manager 2.0.2 is an OpenSearch Dashboards New Platform plugin with server and browser components. It reads native Wazuh alert indices, builds a bounded operational projection, and adds alert workflow, cases, evidence relationships, automation, lifecycle controls, reporting, and optional AI analysis.
+Wazuh Alert Manager 2.0.3 is an OpenSearch Dashboards New Platform plugin with server and browser components. It reads native Wazuh alert indices, builds a bounded operational projection, and adds alert workflow, cases, evidence relationships, automation, lifecycle controls, reporting, and optional AI analysis.
 
 The central safety boundary is strict: native `wazuh-alerts-*` indices are read-only. Every plugin write is restricted to the exact `wazuh-alert-status-v2-` and `wazuh-alert-manager-v2-` prefixes.
 
@@ -75,7 +75,7 @@ See [[Lifecycle-Retention-and-RBAC]] and [[Case-Evidence-and-Case-Lifecycle]] fo
 
 ## Reporting
 
-Operational reports query the live, unarchived projection and case aliases. Resolution metrics use write-time lifecycle fields and composite pagination for exact results; v2.0.2 does not estimate them from a sample. Archived records do not contribute unless they are restored to the live families.
+Operational reports query the live, unarchived projection and case aliases. Resolution metrics use write-time lifecycle fields and composite pagination for exact results; v2.0.3 does not estimate them from a sample. Archived records do not contribute unless they are restored to the live families.
 
 ## Browser applications and API
 
@@ -87,10 +87,13 @@ Administrative settings and destructive lifecycle actions use the current Wazuh/
 
 Plugin archives are compiled separately because the OpenSearch Dashboards version pin is exact:
 
-| Wazuh | OpenSearch Dashboards |
+| Wazuh release(s) | OpenSearch Dashboards |
 |---|---|
-| 4.12.x | 2.19.1 |
-| 4.13.x | 2.19.2 |
-| 4.14.x | 2.19.5 |
+| 4.12.0 | 2.19.1 |
+| 4.13.0–4.13.1 | 2.19.2 |
+| 4.14.0–4.14.1 | 2.19.3 |
+| 4.14.2–4.14.4 | 2.19.4 |
+| 4.14.5–4.14.7 | 2.19.5 |
+| 4.14.8–4.14.9 | 2.19.6 |
 
 Install the matching archive on every OpenSearch Dashboards node that can serve users. Nothing is installed on Wazuh agents, and a manager-only or indexer-only node does not need the dashboard plugin. See [[Installation]].
