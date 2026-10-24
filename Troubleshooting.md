@@ -164,6 +164,7 @@ Current operational data is stored under the `wazuh-alert-status-v2-*` aliases a
 - Preview the exact saved revision. Check matching totals, missing-entity count/rate, truncation, precondition skips, conflicts, and safety/rate-cap skips.
 - Match owns agent scope. On Trigger, verify each AND predicate can resolve from the same alert and that at least one OR group can match. Missing values do not form an `unknown` group.
 - Entity comparison is normalized: ports must be 0-65535, user/process values are lowercased, and IP values must be valid canonicalizable addresses.
+- Entities read fixed Wazuh fields (`data.srcip`, `data.dstuser`, and so on; see the entity field table in [[Automation-Rules]]). Alerts decoded by Wazuh's JSON decoder, including Windows Event Channel events, usually have no `data.srcuser`/`data.dstuser`, so user entities do not match them and Preview counts them as missing entities. JSON-decoded fields such as `data.win.eventdata.*` are not supported as entities in 2.0.x.
 - For a burst, threshold and sliding window apply independently to each resolved group/key. Cooldown and quiet-period rearm can legitimately suppress a repeated sustained burst.
 - Rules act only on alerts newly ingested into the plugin. Creating, editing, or enabling a rule does not evaluate alerts already ingested, and there is no replay/backfill control.
 

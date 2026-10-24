@@ -19,6 +19,7 @@ This page records the scope and known boundaries of version 2.0.2. It is not a f
 - Reports are operational views of live, unarchived data, not immutable compliance snapshots.
 - Automation is prospective. Enabling a rule does not apply it retroactively to historical alerts.
 - Active Response commands to Wazuh agents are not included.
+- Trigger entities are a fixed set mapped to Wazuh's standard `data.srcip`, `data.dstip`, `data.srcport`, `data.dstport`, `data.srcuser`, `data.dstuser`, `data.process`, and `agent.name` fields. JSON-decoded fields such as `data.win.eventdata.*` are not projected and cannot be used as entities; support is planned for a future release. The Agent entity is API-only and its addition to the Trigger dropdown is a tracked future change.
 - Full archived alert payloads depend on the referenced retained physical generation. A case evidence stub remains after an authorized purge, but the purged payload cannot be reconstructed by the plugin.
 - The interactive attack graph is intentionally bounded and reports truncation when its safety ceiling is reached.
 - Plugin installation is required on every OpenSearch Dashboards replica that may serve the application; agents and manager-only or indexer-only nodes do not receive the dashboard plugin.
