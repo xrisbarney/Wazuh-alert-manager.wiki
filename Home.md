@@ -27,13 +27,15 @@ This wiki documents **version 2.0.3** only.
 | 4.14.0–4.14.1 | 2.19.3 | `wazuhAlertManager-2.19.3.zip` |
 | 4.14.2–4.14.4 | 2.19.4 | `wazuhAlertManager-2.19.4.zip` |
 | 4.14.5–4.14.7 | 2.19.5 | `wazuhAlertManager-2.19.5.zip` |
-| 4.14.8–4.14.9 | 2.19.6 | `wazuhAlertManager-2.19.6.zip` |
+| 4.14.8–4.14.10 | 2.19.6 | `wazuhAlertManager-2.19.6.zip` |
 
 Download the zip matching the exact dashboard version from the **[Releases page](https://github.com/xrisbarney/Wazuh-alert-manager/releases)**. The server code is identical across builds, but each ZIP is compiled and stamped for one exact OSD version.
 
+Running the dashboard as a container? Every release in the table also has a prebuilt image, `ghcr.io/xrisbarney/wazuh-dashboard-alert-manager:<wazuh version>`, which is the official `wazuh/wazuh-dashboard` image with the matching plugin preinstalled. See [[Installation#container-deployments-docker--kubernetes]].
+
 ## Where to next
 
-- **[[Installation]]** — install/upgrade the plugin.
+- **[[Installation]]** — install/upgrade the plugin, or pull a prebuilt container image.
 - **[[User Guide]]** — the Workbench (Alerts, Cases, Settings) and Reporting.
 - **[[Automation Rules]]** — the rule engine in depth.
 - **[[Lifecycle, Retention and RBAC|Lifecycle-Retention-and-RBAC]]** — rollover, retirement, restore, retention, and administrator permissions.

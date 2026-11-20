@@ -7,7 +7,7 @@ No. It reads `wazuh-alerts-*` and stores all workflow state in its own indices. 
 No — it's an unofficial community plugin, not produced or endorsed by Wazuh Inc.
 
 **Which versions are supported?**
-Wazuh 4.12.0 through 4.14.9. Those patches use OpenSearch Dashboards 2.19.1 through 2.19.6; see [[Installation#supported-versions]] for the exact patch mapping. Use the matching ZIP because Dashboard requires an exact target-version match.
+Wazuh 4.12.0 through 4.14.10. Those patches use OpenSearch Dashboards 2.19.1 through 2.19.6; see [[Installation#supported-versions]] for the exact patch mapping. Use the matching ZIP because Dashboard requires an exact target-version match.
 
 **Do I need to reindex anything?**
 No for fresh installs. The one exception: very old installs where `assigned_to` was mapped as `text` need a reindex for analyst metrics to aggregate — see [[Troubleshooting]].
@@ -25,4 +25,4 @@ Not in this release — it's deliberately deferred pending a security review.
 The sync job uses a single-writer lease and durably admits each alert with its saved ruleset snapshot before committing the cursor. Separate worker lanes use fenced leases and deterministic execution identities, so replicas, retries, restarts, and lease loss do not duplicate actions. See [[Architecture]].
 
 **How do I install it in Docker or Kubernetes?**
-Bake it into a custom dashboard image and reference that image. See [[Installation#container-deployments-docker--kubernetes]].
+Pull the prebuilt image for your Wazuh release, `ghcr.io/xrisbarney/wazuh-dashboard-alert-manager:<wazuh version>`, and swap it in for `wazuh/wazuh-dashboard` in your compose file or manifest. Do not run the installer inside a container. See [[Installation#container-deployments-docker--kubernetes]].

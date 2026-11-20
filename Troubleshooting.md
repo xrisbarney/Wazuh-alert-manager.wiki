@@ -23,7 +23,7 @@ Then wait for it to come up (watch the cluster health go **red → yellow**):
 curl -sk -u admin:<password> https://localhost:9200/_cluster/health | jq .status
 ```
 
-On a **single-node** cluster, **yellow is normal and healthy** (replicas have nowhere to go). Once the indexer is yellow/green, the dashboard clears its 503. In Kubernetes, raise the dashboard/indexer pod probe timeouts instead (see [[Installation#kubernetes--custom-image-recommended]]).
+On a **single-node** cluster, **yellow is normal and healthy** (replicas have nowhere to go). Once the indexer is yellow/green, the dashboard clears its 503. In Kubernetes, raise the dashboard/indexer pod probe timeouts instead (see [[Installation#container-deployments-docker--kubernetes]]).
 
 ---
 
@@ -42,6 +42,11 @@ sudo systemctl restart wazuh-manager
 - Confirm it installed: `sudo /usr/share/wazuh-dashboard/bin/opensearch-dashboards-plugin list`.
 - The **first start after install** rebuilds browser bundles and can take several minutes — wait, then hard-refresh the browser.
 - Check `wazuh-dashboard` is active and healthy: `sudo systemctl status wazuh-dashboard`.
+- In a container, confirm the running image actually contains the plugin:
+  `docker run --rm --entrypoint /usr/share/wazuh-dashboard/bin/opensearch-dashboards-plugin <image> list`
+  should print `wazuhAlertManager@2.0.3`. The prebuilt images under
+  `ghcr.io/xrisbarney/wazuh-dashboard-alert-manager` do; a plain
+  `wazuh/wazuh-dashboard` image does not. See [[Installation#container-deployments-docker--kubernetes]].
 
 ---
 
@@ -133,14 +138,18 @@ the lifecycle, automation, and sync workers are started. A restart exposes the
 problem because initialization and retirement recovery run again; repeated VM
 shutdowns do not themselves corrupt the watermark.
 
-**Fix.** Install the current supported build (2.0.2 for Wazuh 4.14 / OpenSearch
-Dashboards 2.19.5) and let the installer restart the dashboard:
+**Fix.** Install the current supported build (2.0.3; the installer selects the
+archive for the dashboard's exact OpenSearch Dashboards version) and let it
+restart the dashboard:
 
 ```bash
 curl -fsSL \
   https://github.com/xrisbarney/Wazuh-alert-manager/releases/latest/download/install.sh | \
-  sudo bash -s -- --version 2.0.2
+  sudo bash -s -- --version 2.0.3
 ```
+
+For a container deployment, switch to the matching prebuilt image instead
+(see [[Installation#container-deployments-docker--kubernetes]]).
 
 Do not delete the sync state, reset its watermark, or manually create the lock.
 The stored watermark is the safe resume point. After the upgrade, verify that

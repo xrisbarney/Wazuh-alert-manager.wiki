@@ -94,6 +94,6 @@ Plugin archives are compiled separately because the OpenSearch Dashboards versio
 | 4.14.0–4.14.1 | 2.19.3 |
 | 4.14.2–4.14.4 | 2.19.4 |
 | 4.14.5–4.14.7 | 2.19.5 |
-| 4.14.8–4.14.9 | 2.19.6 |
+| 4.14.8–4.14.10 | 2.19.6 |
 
-Install the matching archive on every OpenSearch Dashboards node that can serve users. Nothing is installed on Wazuh agents, and a manager-only or indexer-only node does not need the dashboard plugin. See [[Installation]].
+Install the matching archive on every OpenSearch Dashboards node that can serve users. For container deployments, a prebuilt `wazuh/wazuh-dashboard` image with the matching archive already installed is published per Wazuh release (see [[Installation#container-deployments-docker--kubernetes]]). Nothing is installed on Wazuh agents, and a manager-only or indexer-only node does not need the dashboard plugin. See [[Installation]].
